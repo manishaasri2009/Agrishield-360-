@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriShield 360° | Smart Farming Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#home">🌱 AgriShield <span>360°</span></a>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#doctor">Farm Doctor</a>
+    <a href="#fertilizer">Fertilizers</a>
+    <a href="#compost">Compost</a>
+    <a href="#community">Farmers</a>
+  </nav>
+  <button class="language-btn" onclick="toggleLanguage()">தமிழ் / EN</button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">SMART AGRICULTURE • RURAL CONNECT</span>
+      <h1>Grow Smarter.<br><span>Farm Better.</span></h1>
+      <p>One digital platform to monitor your farm, understand crop conditions, get agricultural guidance, manage fertilizers and connect with fellow farmers.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#dashboard">Explore Farm Dashboard</a>
+        <a class="btn secondary" href="#community">Connect with Farmers</a>
+      </div>
+      <div class="hero-points">
+        <span>✓ Crop monitoring</span>
+        <span>✓ Farm guidance</span>
+        <span>✓ Sustainable farming</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-emoji">🌾</div>
+      <h3>AgriShield 360°</h3>
+      <p>Predict • Prevent • Protect • Prosper</p>
+      <div class="mini-stats">
+        <div><strong>360°</strong><small>Farm support</small></div>
+        <div><strong>24/7</strong><small>Digital access</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="section-heading">
+      <span class="eyebrow">01 / FARM MONITORING</span>
+      <h2>Smart Farm Dashboard</h2>
+      <p>Enter your farm readings to receive a basic condition assessment and practical suggestions.</p>
+    </div>
+
+    <div class="notice">Prototype mode: enter readings manually. Live sensor and weather data are not connected yet.</div>
+
+    <div class="dashboard-grid">
+      <div class="panel readings-panel">
+        <h3>🌿 Farm readings</h3>
+        <label for="crop">Crop type</label>
+        <select id="crop">
+          <option value="Paddy">Paddy</option>
+          <option value="Tomato">Tomato</option>
+          <option value="Onion">Onion</option>
+          <option value="Coconut">Coconut</option>
+          <option value="Maize">Maize</option>
+          <option value="Other">Other crop</option>
+        </select>
+
+        <label for="moisture">Soil moisture (%)</label>
+        <input id="moisture" type="number" min="0" max="100" value="35">
+        <small>Example: 35 means the sensor reports 35% moisture.</small>
+
+        <label for="temperature">Temperature (°C)</label>
+        <input id="temperature" type="number" min="-10" max="60" value="31">
+
+        <label for="rainfall">Recent rainfall (mm)</label>
+        <input id="rainfall" type="number" min="0" max="1000" value="12">
+        <small>Enter rainfall recorded over the period you are monitoring.</small>
+
+        <button class="btn primary full" onclick="analyzeFarm()">Analyse Farm Conditions</button>
+      </div>
+
+      <div class="panel result-panel">
+        <h3>📊 Farm condition report</h3>
+        <div class="metric-grid">
+          <div class="metric"><span>Soil moisture</span><strong id="moistureMetric">35%</strong></div>
+          <div class="metric"><span>Temperature</span><strong id="temperatureMetric">31°C</strong></div>
+          <div class="metric"><span>Rainfall</span><strong id="rainfallMetric">12 mm</strong></div>
+          <div class="metric"><span>Overall status</span><strong id="statusMetric">Waiting</strong></div>
+        </div>
+        <div id="farmResult" class="result-box">
+          Enter your readings and select Analyse Farm Conditions to see your report.
+        </div>
+        <div class="risk-track"><div id="riskBar"></div></div>
+        <p class="muted" id="riskLabel">Farm risk indicator: not calculated</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alternate" id="doctor">
+    <div class="section-heading">
+      <span class="eyebrow">02 / EXPERT SUPPORT</span>
+      <h2>Connect with a Farm Doctor</h2>
+      <p>Describe a crop issue and prepare a consultation request for an agricultural expert.</p>
+    </div>
+    <div class="two-column">
+      <div class="panel">
+        <h3>🩺 Ask an agricultural expert</h3>
+        <form id="doctorForm">
+          <label for="farmerName">Your name</label>
+          <input id="farmerName" required placeholder="Enter your name">
+          <label for="doctorCrop">Crop name</label>
+          <input id="doctorCrop" required placeholder="Example: Tomato">
+          <label for="problem">What problem are you facing?</label>
+          <select id="problem">
+            <option>Yellow leaves</option>
+            <option>Leaf spots or disease symptoms</option>
+            <option>Slow plant growth</option>
+            <option>Insect or pest attack</option>
+            <option>Water or soil problem</option>
+            <option>Other</option>
+          </select>
+          <label for="doctorQuestion">Describe your question</label>
+          <textarea id="doctorQuestion" rows="4" required placeholder="Explain what you observed..."></textarea>
+          <button class="btn primary full" type="submit">Prepare Consultation Request</button>
+        </form>
+        <div id="doctorResult" class="result-box hidden"></div>
+      </div>
+      <div class="info-card">
+        <div class="large-icon">👩‍🌾</div>
+        <h3>Get guidance before taking action</h3>
+        <p>A qualified agricultural expert can help assess symptoms, soil conditions, pest issues and crop-management questions.</p>
+        <ul>
+          <li>Describe when the problem started.</li>
+          <li>Share clear photos of affected leaves or plants.</li>
+          <li>Mention your crop age and recent treatments.</li>
+          <li>Ask before applying unfamiliar chemicals.</li>
+        </ul>
+        <p class="notice">This prototype prepares a request only. It does not yet send it to a real doctor or agricultural officer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fertilizer">
+    <div class="section-heading">
+      <span class="eyebrow">03 / SOIL NUTRITION</span>
+      <h2>Fertilizer & Soil Assistant</h2>
+      <p>Understand what your soil may need before choosing a fertilizer.</p>
+    </div>
+    <div class="two-column">
+      <div class="panel">
+        <h3>🧪 Soil information</h3>
+        <label for="soilType">Soil type</label>
+        <select id="soilType">
+          <option value="Clay">Clay soil</option>
+          <option value="Sandy">Sandy soil</option>
+          <option value="Loamy">Loamy soil</option>
+          <option value="Unknown">Not sure</option>
+        </select>
+        <label for="soilPh">Soil pH (if tested)</label>
+        <input id="soilPh" type="number" min="0" max="14" step="0.1" placeholder="Example: 6.5">
+        <label for="soilConcern">Main concern</label>
+        <select id="soilConcern">
+          <option value="growth">Poor plant growth</option>
+          <option value="yellow">Yellowing leaves</option>
+          <option value="soil">Low soil fertility</option>
+          <option value="general">General soil improvement</option>
+        </select>
+        <button class="btn primary full" onclick="getSoilAdvice()">Get Soil Guidance</button>
+        <div id="soilAdvice" class="result-box">Your guidance will appear here.</div>
+      </div>
+      <div class="info-card">
+        <div class="large-icon">🌱</div>
+        <h3>Why soil testing matters</h3>
+        <p>Soil tests can measure pH and nutrient levels such as nitrogen, phosphorus and potassium (NPK).</p>
+        <ul>
+          <li>Nitrogen supports leafy growth.</li>
+          <li>Phosphorus supports root development.</li>
+          <li>Potassium supports overall plant health.</li>
+          <li>Organic matter improves soil structure.</li>
+        </ul>
+        <p class="notice">Do not select a fertilizer dose based only on leaf colour or this demo. Use a soil-test report and local agricultural expert advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alternate" id="compost">
+    <div class="section-heading">
+      <span class="eyebrow">04 / WASTE TO WEALTH</span>
+      <h2>Turn Farm Waste into Fertility</h2>
+      <p>Some everyday organic leftovers can become useful compost when managed properly.</p>
+    </div>
+    <div class="compost-grid">
+      <article class="compost-card">
+        <div class="compost-icon">🧅</div>
+        <h3>Onion peels</h3>
+        <p>Add small amounts to a compost pile. Mix with dry leaves and other organic material. Compost fully before applying.</p>
+      </article>
+      <article class="compost-card">
+        <div class="compost-icon">🥕</div>
+        <h3>Vegetable scraps</h3>
+        <p>Fruit and vegetable scraps can be composted. Chop them into smaller pieces and cover with dry material.</p>
+      </article>
+      <article class="compost-card">
+        <div class="compost-icon">🍂</div>
+        <h3>Dry leaves</h3>
+        <p>Dry leaves provide carbon-rich material. Mix them with moist green waste to balance the compost pile.</p>
+      </article>
+      <article class="compost-card">
+        <div class="compost-icon">🌾</div>
+        <h3>Crop residues</h3>
+        <p>Healthy crop residues can be composted or mulched where appropriate. Avoid spreading diseased plant material.</p>
+      </article>
+    </div>
+    <div class="notice">Composting tip: keep the pile moist but not waterlogged, allow air circulation, and let it decompose fully. Avoid meat, dairy, oily food and chemically contaminated waste. Do not place fresh scraps directly around plant stems.</div>
+  </section>
+
+  <section class="section" id="community">
+    <div class="section-heading">
+      <span class="eyebrow">05 / RURAL CONNECT</span>
+      <h2>Connect with Nearby Farmers</h2>
+      <p>Share knowledge, ask questions and explore equipment-sharing opportunities.</p>
+    </div>
+    <div class="community-grid">
+      <div class="panel">
+        <h3>🤝 Farmer community</h3>
+        <div class="farmer-card">
+          <div class="avatar">RK</div>
+          <div><strong>Ravi Kumar</strong><p>Coimbatore · Paddy farmer</p></div>
+          <button class="small-btn" onclick="openChat('Ravi Kumar')">Chat</button>
+        </div>
+        <div class="farmer-card">
+          <div class="avatar">M</div>
+          <div><strong>Meena</strong><p>Tiruppur · Vegetable grower</p></div>
+          <button class="small-btn" onclick="openChat('Meena')">Chat</button>
+        </div>
+        <div class="farmer-card">
+          <div class="avatar">A</div>
+          <div><strong>Arun</strong><p>Erode · Coconut farmer</p></div>
+          <button class="small-btn" onclick="openChat('Arun')">Chat</button>
+        </div>
+        <p class="muted">Sample profiles for demonstration only. They are not verified real contacts.</p>
+      </div>
+
+      <div class="panel">
+        <h3>💬 Community chat demo</h3>
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-message received">Welcome to AgriShield Farmer Connect! Select a sample farmer to start a demo conversation.</div>
+        </div>
+        <div class="chat-compose">
+          <input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+          <button class="btn primary" onclick="sendMessage()">Send</button>
+        </div>
+        <p class="muted">Messages stay in this browser demo; they are not delivered to other people.</p>
+      </div>
+    </div>
+
+    <div class="panel equipment-panel">
+      <h3>🚜 Equipment sharing board</h3>
+      <p>Farmers can coordinate sharing equipment such as tractors, tillers, sprayers and water pumps.</p>
+      <div class="equipment-tags">
+        <span>🚜 Tractor</span><span>💧 Water pump</span><span>🌱 Seed drill</span><span>🛠️ Tiller</span>
+      </div>
+      <p class="muted">Future module: verified listings, availability calendar and direct booking.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">🌱 AgriShield 360°</div>
+  <p>Predict. Prevent. Protect. Prosper.</p>
+  <small>Student prototype · Smart agriculture and rural support</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #176b45;
+  --green-dark: #104b32;
+  --green-light: #eaf5ed;
+  --lime: #b8d98a;
+  --ink: #1c3026;
+  --muted: #66766c;
+  --white: #fff;
+  --line: #e2ebe4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: #f7faf7;
+  line-height: 1.6;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 6%;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  color: var(--green);
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo span { color: #8aaf54; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  color: #405348;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--green); }
+
+.language-btn, .small-btn {
+  border: 1px solid #cbdccc;
+  background: white;
+  color: var(--green);
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 75px 8%;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 55px;
+  background: linear-gradient(120deg, #e8f4e8, #f5f8e9);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1.08;
+  margin: 15px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span { color: var(--green); }
+
+.hero-content > p {
+  max-width: 610px;
+  color: #58695e;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 27px 0;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover, .small-btn:hover { transform: translateY(-2px); }
+
+.primary {
+  background: var(--green);
+  color: white;
+}
+
+.primary:hover { background: var(--green-dark); }
+
+.secondary {
+  color: var(--green);
+  border: 1px solid #a8c6ae;
+  background: white;
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #4d6654;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-visual {
+  min-height: 310px;
+  padding: 35px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #1d7149, #10452f);
+  color: white;
+  text-align: center;
+  box-shadow: 0 20px 45px #174f3025;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-emoji { font-size: 85px; }
+.hero-visual h3 { font-size: 23px; margin-top: 8px; }
+.hero-visual p { color: #d4e8d7; font-size: 12px; }
+
+.mini-stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 28px;
+}
+
+.mini-stats div { display: flex; flex-direction: column; }
+.mini-stats strong { font-size: 22px; color: #c9e9a2; }
+.mini-stats small { color: #e1eee3; }
+
+.section {
+  padding: 75px 8%;
+  scroll-margin-top: 80px;
+}
+
+.alternate { background: #eff5ef; }
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 3vw, 38px);
+  margin: 7px 0;
+  letter-spacing: -1px;
+}
+
+.section-heading p, .muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.notice {
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #fff7df;
+  color: #785c1c;
+  border: 1px solid #f1e4b8;
+  font-size: 12px;
+  margin: 16px 0;
+}
+
+.dashboard-grid, .two-column, .community-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.panel, .info-card, .compost-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 7px 25px #1d51300a;
+}
+
+.panel h3, .info-card h3 { margin-bottom: 17px; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 13px 0 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d7e2d9;
+  border-radius: 8px;
+  background: #fbfdfb;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #65a57b;
+  box-shadow: 0 0 0 3px #65a57b20;
+}
+
+.readings-panel small {
+  display: block;
+  color: #78867c;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.full { width: 100%; margin-top: 18px; }
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  padding: 17px;
+  background: #f2f7f2;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.metric span { color: var(--muted); font-size: 11px; }
+.metric strong { font-size: 21px; color: var(--green); }
+
+.result-box {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f1f7f1;
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.risk-track {
+  height: 10px;
+  background: #e7ece7;
+  border-radius: 20px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+#riskBar {
+  width: 0;
+  height: 100%;
+  background: #e5a33a;
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+.info-card { background: #f8fbf7; }
+.info-card p { color: #5c6c61; font-size: 13px; margin-bottom: 12px; }
+.info-card ul { padding-left: 20px; color: #405348; font-size: 13px; }
+.info-card li { margin: 8px 0; }
+.large-icon { font-size: 55px; margin-bottom: 10px; }
+
+.compost-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.compost-card { padding: 20px; }
+.compost-icon { font-size: 35px; }
+.compost-card h3 { margin: 10px 0 7px; font-size: 16px; }
+.compost-card p { color: var(--muted); font-size: 12px; }
+
+.farmer-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e3f1e4;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.farmer-card div:nth-child(2) { flex: 1; }
+.farmer-card p { color: var(--muted); font-size: 11px; }
+
+.chat-window {
+  height: 250px;
+  overflow-y: auto;
+  background: #f5f8f5;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chat-message {
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 8px 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.received { background: #e4eee5; }
+.sent { background: #d8edda; margin-left: auto; }
+
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.chat-compose input { flex: 1; min-width: 0; }
+
+.equipment-panel { margin-top: 22px; }
+.equipment-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0; }
+.equipment-tags span {
+  background: #eaf4eb;
+  color: var(--green);
+  padding: 9px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hidden { display: none; }
+
+footer {
+  padding: 40px 8%;
+  text-align: center;
+  background: #123f2d;
+  color: white;
+}
+
+footer .logo { color: white; }
+footer p { color: #d4e6d6; margin: 8px 0; }
+footer small { color: #b4c9b8; }
+
+@media (max-width: 950px) {
+  .navbar { flex-wrap: wrap; }
+  nav { order: 3; width: 100%; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 500px; width: 100%; }
+  .compost-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 650px) {
+  .navbar { padding: 13px 5%; }
+  nav { gap: 10px; }
+  nav a { font-size: 11px; }
+  .hero, .section { padding: 48px 6%; }
+  .dashboard-grid, .two-column, .community-grid { grid-template-columns: 1fr; }
+  .compost-grid { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 42px; }
+  .panel, .info-card { padding: 19px; }
+}
+
+@media (max-width: 400px) {
+  .compost-grid { grid-template-columns: 1fr; }
+}
+// AG RISHIELD 360° — interactive prototype
+
+function analyzeFarm() {
+  const moisture = Number(document.getElementById("moisture").value);
+  const temperature = Number(document.getElementById("temperature").value);
+  const rainfall = Number(document.getElementById("rainfall").value);
+  const crop = document.getElementById("crop").value;
+
+  if (
+    document.getElementById("moisture").value === "" ||
+    document.getElementById("temperature").value === "" ||
+    document.getElementById("rainfall").value === "" ||
+    moisture < 0 || moisture > 100 ||
+    temperature < -10 || temperature > 60 ||
+    rainfall < 0 || rainfall > 1000
+  ) {
+    alert("Please enter valid readings. Moisture: 0–100%, temperature: -10–60°C, rainfall: 0–1000 mm.");
+    return;
+  }
+
+  document.getElementById("moistureMetric").textContent = moisture + "%";
+  document.getElementById("temperatureMetric").textContent = temperature + "°C";
+  document.getElementById("rainfallMetric").textContent = rainfall + " mm";
+
+  let risk = 0;
+  let advice = [];
+
+  // General demonstration thresholds, not crop-specific recommendations.
+  if (moisture < 25) {
+    risk += 2;
+    advice.push("Soil moisture is low. Check the root-zone soil before deciding whether irrigation is needed.");
+  } else if (moisture < 40) {
+    risk += 1;
+    advice.push("Soil moisture is on the lower side. Monitor it again and consider the crop's water requirement.");
+  } else if (moisture > 80) {
+    risk += 2;
+    advice.push("Soil moisture is high. Check drainage and watch for waterlogging.");
+  } else {
+    advice.push("Soil moisture is within this demo's general monitoring range.");
+  }
+
+  if (temperature > 38) {
+    risk += 2;
+    advice.push("High temperature detected. Check for heat stress and maintain suitable irrigation practices.");
+  } else if (temperature > 33) {
+    risk += 1;
+    advice.push("Temperature is elevated. Monitor plants during the hottest part of the day.");
+  } else if (temperature < 10) {
+    risk += 1;
+    advice.push("Low temperature detected. Check whether the crop is sensitive to cold conditions.");
+  } else {
+    advice.push("Temperature is within this demo's general monitoring range.");
+  }
+
+  if (rainfall === 0) {
+    risk += 1;
+    advice.push("No rainfall was entered for the monitored period. Check soil moisture rather than relying on rainfall alone.");
+  } else if (rainfall > 100) {
+    risk += 2;
+    advice.push("Heavy rainfall amount entered. Inspect field drainage and look for standing water.");
+  } else {
+    advice.push("Rainfall reading recorded. Continue monitoring local weather and field conditions.");
+  }
+
+  let status = "Good";
+  let statusColor = "#247447";
+
+  if (risk >= 4) {
+    status = "Attention";
+    statusColor = "#bd6234";
+  } else if (risk >= 2) {
+    status = "Monitor";
+    statusColor = "#a77a20";
+  }
+
+  document.getElementById("statusMetric").textContent = status;
+  document.getElementById("statusMetric").style.color = statusColor;
+
+  const percentage = Math.min(100, Math.round((risk / 5) * 100));
+  document.getElementById("riskBar").style.width = percentage + "%";
+  document.getElementById("riskLabel").textContent =
+    "Demo risk indicator: " + percentage + "% — not a scientific crop-disease or yield prediction.";
+
+  const report =
+    "Crop selected: " + crop + "\n\n" +
+    advice.map((item, index) => (index + 1) + ". " + item).join("\n") +
+    "\n\nThis is a basic rule-based demonstration. Actual crop needs depend on crop variety, growth stage, soil type, sensor calibration and local conditions.";
+
+  document.getElementById("farmResult").textContent = report;
+}
+
+
+// FARM DOCTOR — prepares a consultation request in the browser.
+document.getElementById("doctorForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("farmerName").value.trim();
+  const crop = document.getElementById("doctorCrop").value.trim();
+  const problem = document.getElementById("problem").value;
+  const question = document.getElementById("doctorQuestion").value.trim();
+
+  if (!name || !crop || !question) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const result = document.getElementById("doctorResult");
+  result.classList.remove("hidden");
+  result.textContent =
+    "CONSULTATION REQUEST PREPARED\n\n" +
+    "Farmer: " + name + "\n" +
+    "Crop: " + crop + "\n" +
+    "Problem: " + problem + "\n" +
+    "Question: " + question +
+    "\n\nDemo only: this request has not been sent to an agricultural expert. A real consultation service must be connected.";
+});
+
+
+// SOIL ASSISTANT — general information, not a fertilizer prescription.
+function getSoilAdvice() {
+  const soilType = document.getElementById("soilType").value;
+  const phText = document.getElementById("soilPh").value;
+  const concern = document.getElementById("soilConcern").value;
+  const output = document.getElementById("soilAdvice");
+
+  let advice = [];
+
+  if (phText !== "") {
+    const ph = Number(phText);
+
+    if (ph < 0 || ph > 14) {
+      alert("Soil pH must be between 0 and 14.");
+      return;
+    }
+
+    if (ph < 5.5) {
+      advice.push("The entered pH is acidic. Ask a local soil-testing laboratory or agricultural officer whether soil amendment is appropriate.");
+    } else if (ph <= 7.5) {
+      advice.push("The entered pH is within a commonly suitable range for many crops, but ideal pH varies by crop.");
+    } else {
+      advice.push("The entered pH is alkaline. Check the soil-test report for nutrient availability and crop suitability.");
+    }
+  } else {
+    advice.push("No pH value entered. Consider getting a soil test before selecting fertilizer.");
+  }
+
+  if (soilType === "Clay") {
+    advice.push("Clay soil: avoid working it when very wet. Organic matter can help improve soil structure.");
+  } else if (soilType === "Sandy") {
+    advice.push("Sandy soil: organic matter can help improve water and nutrient retention. Irrigation may need closer monitoring.");
+  } else if (soilType === "Loamy") {
+    advice.push("Loamy soil: maintain organic matter and avoid excessive fertilizer application.");
+  } else {
+    advice.push("Unknown soil type: a local soil test can help identify texture and nutrient needs.");
+  }
+
+  if (concern === "growth") {
+    advice.push("Poor growth can have several causes, including water, sunlight, pests, disease and nutrient imbalance. Inspect the whole plant.");
+  } else if (concern === "yellow") {
+    advice.push("Yellow leaves can be caused by nutrient deficiency, excess water, root damage or disease. Do not assume nitrogen deficiency without checking.");
+  } else if (concern === "soil") {
+    advice.push("For low fertility, use soil-test results to guide nutrient management and add fully matured compost where suitable.");
+  } else {
+    advice.push("For general improvement, combine soil testing, suitable organic matter, crop rotation and careful water management.");
+  }
+
+  output.textContent =
+    advice.map((item, index) => (index + 1) + ". " + item).join("\n") +
+    "\n\nImportant: this is general educational guidance, not a fertilizer brand, dose or application prescription. Confirm recommendations with a soil test and local agricultural expert.";
+}
+
+
+// FARMER CONNECT — local demonstration chat.
+let selectedFarmer = "";
+
+function openChat(farmerName) {
+  selectedFarmer = farmerName;
+  const chat = document.getElementById("chatWindow");
+
+  chat.replaceChildren();
+
+  const message = document.createElement("div");
+  message.className = "chat-message received";
+  message.textContent = "You opened a demo conversation with " + farmerName + ". Type a message below.";
+  chat.appendChild(message);
+}
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const chat = document.getElementById("chatWindow");
+  const messageText = input.value.trim();
+
+  if (!messageText) {
+    return;
+  }
+
+  if (!selectedFarmer) {
+    alert("Please select a sample farmer first.");
+    return;
+  }
+
+  const sent = document.createElement("div");
+  sent.className = "chat-message sent";
+  sent.textContent = "You: " + messageText;
+  chat.appendChild(sent);
+
+  const reply = document.createElement("div");
+  reply.className = "chat-message received";
+  reply.textContent =
+    "Demo reply from " + selectedFarmer +
+    ": Thank you for sharing. Let's discuss this farming issue.";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+
+// Language button — Tamil translation is a future enhancement.
+function toggleLanguage() {
+  alert("Tamil language support is planned for the next version. This prototype currently displays English content.");
+}
